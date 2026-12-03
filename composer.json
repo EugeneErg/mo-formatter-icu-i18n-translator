@@ -1,0 +1,57 @@
+{
+  "name": "eugene-erg/mo-formatter-icu-i18n-translator",
+  "description": "gettext MO files for eugene-erg/icu-i18n-translator: the binary catalogs gettext and WordPress load, read and written with plural forms and contexts",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "i18n",
+    "icu",
+    "translation",
+    "gettext",
+    "mo",
+    "wordpress"
+  ],
+  "autoload": {
+    "psr-4": {
+      "EugeneErg\\MoFormatterIcuI18nTranslator\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
+  "minimum-stability": "stable",
+  "require": {
+    "php": "^8.2",
+    "eugene-erg/icu-i18n-translator": "^4.3",
+    "eugene-erg/po-formatter-icu-i18n-translator": "^1.2"
+  },
+  "require-dev": {
+    "laravel/pint": "^1.32",
+    "phpstan/extension-installer": "^1.4",
+    "phpstan/phpstan": "^2.2",
+    "phpstan/phpstan-deprecation-rules": "^2.0",
+    "phpstan/phpstan-phpunit": "^2.1",
+    "phpstan/phpstan-strict-rules": "^2.1",
+    "phpunit/phpunit": "^12.5"
+  },
+  "config": {
+    "allow-plugins": {
+      "phpstan/extension-installer": true
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "lint": "pint --test",
+    "fix": "pint",
+    "analyse": "phpstan analyse --memory-limit=1G",
+    "test": "phpunit",
+    "coverage": "XDEBUG_MODE=coverage phpunit --coverage-text --coverage-filter src",
+    "check": [
+      "@lint",
+      "@analyse",
+      "@test"
+    ]
+  }
+}
